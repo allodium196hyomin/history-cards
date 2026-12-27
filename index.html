@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>설날 가문 카드 — 우리 가문 1분 이야기 | 역사탐구</title>
-<meta name="description" content="김해 김씨부터 남포 백씨까지, 설날 가족에게 보여 주는 가문 카드 6종. 우리 가문 이름을 누르면 1분 카드가 열립니다.">
+<meta name="description" content="김해 김씨부터 곡부 공씨까지, 설날 가족에게 보여 주는 가문 카드 10종. 우리 가문 이름을 누르면 1분 카드가 열립니다.">
 <link rel="canonical" href="https://allodium196hyomin.github.io/history-cards/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="역사탐구 · 설날 가문 카드">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="설날 가문 카드 — 우리 가문 1분 이야기 | 역사탐구">
-<meta property="og:description" content="김해 김씨부터 남포 백씨까지, 설날 가족에게 보여 주는 가문 카드 6종. 우리 가문 이름을 누르면 1분 카드가 열립니다.">
+<meta property="og:description" content="김해 김씨부터 곡부 공씨까지, 설날 가족에게 보여 주는 가문 카드 10종. 우리 가문 이름을 누르면 1분 카드가 열립니다.">
 <meta property="og:url" content="https://allodium196hyomin.github.io/history-cards/">
 <meta property="og:image" content="https://allodium196hyomin.github.io/history-cards/assets/og/index.png">
 <meta property="og:image:width" content="1200">
@@ -18,7 +18,7 @@
 <meta property="og:image:alt" content="설날 가문 카드 — 우리 가문 1분 이야기 | 역사탐구">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="설날 가문 카드 — 우리 가문 1분 이야기 | 역사탐구">
-<meta name="twitter:description" content="김해 김씨부터 남포 백씨까지, 설날 가족에게 보여 주는 가문 카드 6종. 우리 가문 이름을 누르면 1분 카드가 열립니다.">
+<meta name="twitter:description" content="김해 김씨부터 곡부 공씨까지, 설날 가족에게 보여 주는 가문 카드 10종. 우리 가문 이름을 누르면 1분 카드가 열립니다.">
 <meta name="twitter:image" content="https://allodium196hyomin.github.io/history-cards/assets/og/index.png">
 <meta name="theme-color" content="#FAF6EE">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,7 +30,7 @@
 <div class="sheet">
   <div class="grain"></div>
     <header class="top">
-    <div class="badge"><i></i>설날 특집 가문 아카이브 · 6종</div>
+    <div class="badge"><i></i>설날 특집 가문 아카이브 · 10종</div>
     <a class="brand" href="./"><span class="mk">史</span>역사탐구</a>
   </header>
 
@@ -45,52 +45,103 @@
   <div class="actions">
     <a class="btn btn-quiz" href="https://allodium196hyomin.github.io/history-quiz/" target="_blank" rel="noopener">📊 우리 가문 순위 퀴즈<small>내 성씨는 몇 위일까? 1분 퀴즈</small></a>
     <a class="btn btn-sub" href="https://www.youtube.com/@allodium_history?sub_confirmation=1" target="_blank" rel="noopener">🔔 유튜브 ‘역사탐구’ 구독<small>새 가문 카드가 공개되면 먼저 받아보세요</small></a>
+    <button class="btn btn-share" type="button" data-share data-share-current data-url="https://allodium196hyomin.github.io/history-cards/" data-title="설날 가문 카드 — 우리 가문 1분 이야기">💬 가족 단톡방 공유 (링크 복사)</button>
   </div>
 
-  <div class="clanlist">
-    <a class="clan live" href="gimhae-kim/">
+  <div class="finder">
+    <label class="searchbox">
+      <span class="sicon" aria-hidden="true">🔍</span>
+      <input id="clan-search" type="search" placeholder="성씨·본관·인물 검색 (예: 수원, 허황옥)" autocomplete="off" enterkeyhint="search" aria-label="가문 카드 검색">
+    </label>
+    <div class="fchips" id="fchips" role="group" aria-label="성씨 필터">
+      <button class="fchip on" type="button" data-surname="" aria-pressed="true">전체</button>
+      <button class="fchip" type="button" data-surname="김" aria-pressed="false">김</button>
+      <button class="fchip" type="button" data-surname="박" aria-pressed="false">박</button>
+      <button class="fchip" type="button" data-surname="이" aria-pressed="false">이</button>
+      <button class="fchip" type="button" data-surname="백" aria-pressed="false">백</button>
+      <button class="fchip" type="button" data-surname="채" aria-pressed="false">채</button>
+      <button class="fchip" type="button" data-surname="인" aria-pressed="false">인</button>
+      <button class="fchip" type="button" data-surname="허" aria-pressed="false">허</button>
+      <button class="fchip" type="button" data-surname="제갈" aria-pressed="false">제갈</button>
+      <button class="fchip" type="button" data-surname="공" aria-pressed="false">공</button>
+    </div>
+    <p class="findcount" id="find-count" aria-live="polite">가문 카드 10종</p>
+  </div>
+  <div class="notice prio" id="prio-notice" hidden></div>
+
+  <div class="clanlist" id="clan-list">
+    <a class="clan live" href="gimhae-kim/" data-slug="gimhae-kim" data-surname="김" data-name="김해 김씨" data-search="김해김씨金海金氏김445만명,정작김해엔1.4%⁠뿐(김해시민중12%)본관김해金海시조김수로왕金首露탄생서기42년인구4,456,700명김수로왕金首露시조·가락국건국김유신金庾信증손자·중시조·삼국통일김충선金忠善사성김해김씨·우록김씨구지봉황금알,수로가되다구형왕,신라에항복하다증손자김유신,신라진골로사야가,김충선이되다">
       <span class="cseal" aria-hidden="true"><span>金</span></span>
-      <span class="cnum">01 / 06</span>
+      <span class="cnum">01 / 10</span>
       <span class="cname">김해 김씨<em>金海 金氏</em></span>
       <span class="cdeck">445만 명, 정작 김해엔 1.4%⁠뿐 (김해 시민 중 12%)</span>
       <span class="cfoot"><span class="pill live">▶ 쇼츠 공개</span><span class="open">카드 열기 →</span></span>
     </a>
-    <a class="clan soon" href="miryang-bak/">
+    <a class="clan soon" href="miryang-bak/" data-slug="miryang-bak" data-surname="박" data-name="밀양 박씨" data-search="밀양박씨密陽朴氏박310만밀양박씨시조,《삼국사기》에는없다.본관밀양密陽시조박언침朴彦忱족보1662년숭정임인보인구3,103,942명박위朴葳정국군파파조·대마도정벌박제가朴齊家북학파실학자·《북학의》박은식朴殷植독립운동가·임시정부제2대대통령경명왕,아들기록은없다밀성군,밀양부로오르다숭정임인보,비어있는이름‘언침’이라는휘가보이다">
       <span class="cseal" aria-hidden="true"><span>朴</span></span>
-      <span class="cnum">02 / 06</span>
+      <span class="cnum">02 / 10</span>
       <span class="cname">밀양 박씨<em>密陽 朴氏</em></span>
       <span class="cdeck">310만 밀양 박씨 시조, 《삼국사기》에는 없다.</span>
       <span class="cfoot"><span class="pill soon">🔔 12월 31일(목) 저녁 7시 공개</span><span class="open">카드 미리 보기 →</span></span>
     </a>
-    <a class="clan soon" href="jeonju-lee/">
+    <a class="clan soon" href="jeonju-lee/" data-slug="jeonju-lee" data-surname="이" data-name="전주 이씨" data-search="전주이씨全州李氏이충무공이순신은전주이씨가아니다.263만전주이씨의진짜뿌리.본관전주全州시조이한李翰파조왕자99파인구2,631,643명이한李翰시조·『태조실록』총서이안사李安社목조·전주토호효령대군孝寧大君효령대군파·약50만명이안사,알동에자리잡다조선건국,국성이되다총서에오른시조이한『용비어천가』,사공이한">
       <span class="cseal" aria-hidden="true"><span>李</span></span>
-      <span class="cnum">03 / 06</span>
+      <span class="cnum">03 / 10</span>
       <span class="cname">전주 이씨<em>全州 李氏</em></span>
       <span class="cdeck">충무공 이순신은 전주 이씨가 아니다. 263만 전주 이씨의 진짜 뿌리.</span>
       <span class="cfoot"><span class="pill soon">🔔 1월 2일(토) 저녁 7시 공개</span><span class="open">카드 미리 보기 →</span></span>
     </a>
-    <a class="clan live" href="suwon-baek/">
+    <a class="clan live" href="suwon-baek/" data-slug="suwon-baek" data-surname="백" data-name="수원 백씨" data-search="수원백씨水原白氏백백씨열에아홉이수원백씨.354,428명,본관23위.본관수원水原시조백우경白宇經중시조백창직白昌稷인구354,428명백인걸白仁傑휴암·청백리백동수白東脩『무예도보통지』백용성白龍城민족대표33인백우경,신라에오다과지에오른&#x27;수원&#x27;수원토성엔백(白)이없었다백서한,족보를내다">
       <span class="cseal" aria-hidden="true"><span>白</span></span>
-      <span class="cnum">04 / 06</span>
+      <span class="cnum">04 / 10</span>
       <span class="cname">수원 백씨<em>水原 白氏</em></span>
       <span class="cdeck">백씨 열에 아홉이 수원 백씨. 354,428명, 본관 23위.</span>
       <span class="cfoot"><span class="pill live">▶ 쇼츠 공개</span><span class="open">카드 열기 →</span></span>
     </a>
-    <a class="clan soon" href="pyeonggang-chae/">
+    <a class="clan soon" href="pyeonggang-chae/" data-slug="pyeonggang-chae" data-surname="채" data-name="평강 채씨" data-search="평강채씨平康蔡氏채고려에서정승8명을낸집안.542년뒤조선의영의정채제공까지.본관평강平康시조채송년蔡松年정승4대8정승인구84,877명채송년蔡松年북계병마사·경평채홍철蔡洪哲평강군·찬성사채제공蔡濟恭영의정·번암채송년,몽골을막다중서시랑평장사로졸하다채홍철,평강군에봉해지다채제공,영의정에오르다">
       <span class="cseal" aria-hidden="true"><span>蔡</span></span>
-      <span class="cnum">05 / 06</span>
+      <span class="cnum">05 / 10</span>
       <span class="cname">평강 채씨<em>平康 蔡氏</em></span>
       <span class="cdeck">고려에서 정승 8명을 낸 집안. 542년 뒤 조선의 영의정 채제공까지.</span>
       <span class="cfoot"><span class="pill soon">🔔 12월 28일(월) 저녁 7시 공개</span><span class="open">카드 미리 보기 →</span></span>
     </a>
-    <a class="clan live" href="nampo-baek/">
+    <a class="clan live" href="nampo-baek/" data-slug="nampo-baek" data-surname="백" data-name="남포 백씨" data-search="남포백씨藍浦白氏백백씨의두번째본관.1위수원백씨의32분의1,10,907명.본관남포藍浦시조백중학白仲鶴중시조백문절白文節인구10,907명백임지白任至지문하성사·경렬백문절白文節국학대사성·문간백이정白頤正성리학·시호문헌백중학,남포현에자리잡다백임지,무신정변뒤출세백이정,성리학을가져오다남포현의토성은임·백·이">
       <span class="cseal" aria-hidden="true"><span>白</span></span>
-      <span class="cnum">06 / 06</span>
+      <span class="cnum">06 / 10</span>
       <span class="cname">남포 백씨<em>藍浦 白氏</em></span>
       <span class="cdeck">백씨의 두 번째 본관. 1위 수원 백씨의 32분의 1, 10,907명.</span>
       <span class="cfoot"><span class="pill live">▶ 쇼츠 공개</span><span class="open">카드 열기 →</span></span>
     </a>
+    <a class="clan live" href="yeonan-in/" data-slug="yeonan-in" data-surname="인" data-name="연안 인씨" data-search="연안인씨延安印氏인한국에164명뿐인가문,그시조는몽골에서왔다.본관연안延安시조인후印侯전래1274년고려로인구164명인후印侯시조·고려후기귀화관료인승광印承光아들·문과급제인승단印承旦서자·좌정승·연안부원군제국대장공주를따라고려로“그대의성을빌리면어떻겠소”평양군,그리고검교정승아들인승단,‘연안’을얻다">
+      <span class="cseal" aria-hidden="true"><span>印</span></span>
+      <span class="cnum">07 / 10</span>
+      <span class="cname">연안 인씨<em>延安 印氏</em></span>
+      <span class="cdeck">한국에 164명뿐인 가문, 그 시조는 몽골에서 왔다.</span>
+      <span class="cfoot"><span class="pill live">▶ 쇼츠 공개</span><span class="open">카드 열기 →</span></span>
+    </a>
+    <a class="clan live" href="gimhae-heo/" data-slug="gimhae-heo" data-surname="허" data-name="김해 허씨" data-search="김해허씨金海許氏허가야왕의아들이어머니의성을이었다는전승,김해허씨13만4천명.본관김해金海시조허염許琰전승허황옥許黃玉인구134,080명허황옥許黃玉가야왕비·『삼국유사』가락국기허염許琰시조·허황옥35세손(족보)허유전許有全고려후기문신·가락군허황옥,가락국에오다두아들이허씨를잇다족보가드는시조,허염실존한허씨,허유전">
+      <span class="cseal" aria-hidden="true"><span>許</span></span>
+      <span class="cnum">08 / 10</span>
+      <span class="cname">김해 허씨<em>金海 許氏</em></span>
+      <span class="cdeck">가야 왕의 아들이 어머니의 성을 이었다는 전승, 김해 허씨 13만 4천 명.</span>
+      <span class="cfoot"><span class="pill live">▶ 쇼츠 공개</span><span class="open">카드 열기 →</span></span>
+    </a>
+    <a class="clan live" href="jegal-namyang/" data-slug="jegal-namyang" data-surname="제갈" data-name="남양 제갈씨" data-search="남양제갈씨南陽諸葛氏제갈제갈공명의성이한국에서제갈·제·갈세갈래로남았다.가장많은건제갈이아니라제씨다.본관남양南陽시조제갈규諸葛珪분성제갈홍·제갈형인구5,655명제갈량諸葛亮촉한승상·자공명,시호충무후제갈규諸葛珪시조·제갈량의아버지제갈하백諸葛夏帛곡성무후사·《담녕집》제갈공명,촉한의승상후손이신라로건너오다(전승)형은제씨,아우는갈씨법원이복성을인정하다">
+      <span class="cseal" aria-hidden="true"><span>諸</span></span>
+      <span class="cnum">09 / 10</span>
+      <span class="cname">남양 제갈씨<em>南陽 諸葛氏</em></span>
+      <span class="cdeck">제갈공명의 성이 한국에서 제갈·제·갈 세 갈래로 남았다. 가장 많은 건 제갈이 아니라 제씨다.</span>
+      <span class="cfoot"><span class="pill live">▶ 쇼츠 공개</span><span class="open">카드 열기 →</span></span>
+    </a>
+    <a class="clan live" href="gokbu-gong/" data-slug="gokbu-gong" data-surname="공" data-name="곡부 공씨" data-search="곡부공씨曲阜孔氏공공자의54세손이고려에와‘창원공씨’가됐다가,1794년공자의고향‘곡부’로본관을되찾았다.본관곡부曲阜시조공자孔子중시조공소孔紹인구89,331명공자孔子유학의스승·곡부출생공소孔紹중시조·공자54세손정조李祘조선제22대임금·1794년어명공소,노국대장공주를따라고려로회원군,창원에자리잡다정조,본관을곡부로세계공자족보에오르다">
+      <span class="cseal" aria-hidden="true"><span>孔</span></span>
+      <span class="cnum">10 / 10</span>
+      <span class="cname">곡부 공씨<em>曲阜 孔氏</em></span>
+      <span class="cdeck">공자의 54세손이 고려에 와 ‘창원 공씨’가 됐다가, 1794년 공자의 고향 ‘곡부’로 본관을 되찾았다.</span>
+      <span class="cfoot"><span class="pill live">▶ 쇼츠 공개</span><span class="open">카드 열기 →</span></span>
+    </a>
   </div>
+  <div class="notice findempty" id="find-empty" hidden>조건에 맞는 가문 카드가 없어요. 검색어를 지우거나 ‘전체’를 눌러 보세요.</div>
   <div class="notice">카드를 누르면 <b>큰 글씨 가문 카드</b>가 열리고, 그 안에서 1분 쇼츠·가문 순위 퀴즈·구독으로 바로 이어집니다. 가족 단톡방에 링크를 붙여 보내세요.</div>
 
   <div class="footbrand"><span>史</span>역사탐구 · 유튜브 @allodium_history</div>
@@ -98,5 +149,6 @@
 <div id="toast" role="status" aria-live="polite"></div>
 </div>
 <script src="assets/share.js" defer></script>
+<script src="assets/index.js" defer></script>
 </body>
 </html>

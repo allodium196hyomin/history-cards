@@ -23,6 +23,8 @@
   document.querySelectorAll('[data-share]').forEach(function(b){
     b.addEventListener('click', function(){
       var url=b.getAttribute('data-url'), title=b.getAttribute('data-title')||document.title;
+      // 대문 공유 버튼: 지금 주소의 ?s= / ?c= 파라미터까지 그대로 담는다.
+      if(b.hasAttribute('data-share-current')){ url = location.origin + location.pathname + location.search; }
       copyText(url).then(function(ok){
         if(ok){ toast('링크가 복사됐어요! 가족 단톡방에 붙여넣어 보내세요.'); }
         else if(navigator.share){ navigator.share({title:title, url:url}).catch(function(){}); }

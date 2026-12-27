@@ -191,6 +191,26 @@ h1{ font-family:var(--serif); font-weight:900; font-size:clamp(37px,11.6vw,52px)
 
 .notice{ margin-top:14px; background:var(--soft); border-left:4px solid var(--red); border-radius:0 8px 8px 0; padding:11px 13px;
   font-size:14px; line-height:1.6; color:#3B4858; }
+.notice a{ color:var(--red); font-weight:700; text-decoration:underline; text-underline-offset:2px; white-space:nowrap; }
+.notice.findempty{ margin-top:18px; }
+
+/* ── 대문 검색 + 성씨 필터 ── */
+.finder{ margin-top:22px; }
+.searchbox{ display:flex; align-items:center; gap:8px; background:var(--card); border:1.5px solid var(--line); border-radius:12px; padding:0 12px; }
+.searchbox:focus-within{ border-color:var(--red); box-shadow:0 0 0 3px rgba(158,58,47,.12); }
+.searchbox .sicon{ font-size:16px; opacity:.7; flex:0 0 auto; }
+.searchbox input{ flex:1; min-width:0; border:none; background:transparent; font:inherit; font-size:16px; color:var(--ink); padding:12px 0; outline:none; }
+.searchbox input::placeholder{ color:#9A8C76; opacity:1; }
+.fchips{ display:flex; flex-wrap:wrap; gap:7px; margin-top:10px; }
+.fchip{ appearance:none; -webkit-appearance:none; border:1.5px solid var(--line); background:var(--card); color:var(--ink);
+  border-radius:99px; padding:6px 14px; font-size:14.5px; font-weight:700; font-family:var(--sans); cursor:pointer; line-height:1.4; }
+.fchip.on{ background:var(--red); border-color:var(--red); color:#FAF6EE; }
+.fchip:active{ background:var(--soft); }
+.fchip.on:active{ background:var(--red-dark); }
+.fchip:focus-visible{ outline:3px solid #2F6FB7; outline-offset:2px; }
+.findcount{ margin:10px 0 0; font-size:12.5px; font-weight:600; color:var(--muted); letter-spacing:.01em; }
+.finder + .clanlist{ margin-top:14px; }
+.notice.prio{ margin-top:14px; }
 
 @media (max-width: 359px){
   .sheet{ padding:24px 16px 34px; }
