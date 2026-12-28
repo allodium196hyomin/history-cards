@@ -17,9 +17,10 @@
   function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   function slugOf(c){ return c.getAttribute('data-slug') || ''; }
   function snOf(c){ return c.getAttribute('data-surname') || ''; }
+  function snList(c){ return (c.getAttribute('data-surname') || '').split('|'); }
   function nameOf(c){ return c.getAttribute('data-name') || ''; }
-  function bySurname(sn){ return cards.filter(function(c){ return snOf(c) === sn; }); }
-  function isKnownSurname(q){ return cards.some(function(c){ return norm(snOf(c)) === q; }); }
+  function bySurname(sn){ return cards.filter(function(c){ return snList(c).indexOf(sn) >= 0; }); }
+  function isKnownSurname(q){ return cards.some(function(c){ return snList(c).some(function(x){ return norm(x) === q; }); }); }
   function canonical(){ cards.forEach(function(c){ list.appendChild(c); }); }
   function orderBy(slugs){
     var map = {}; cards.forEach(function(c){ map[slugOf(c)] = c; });
@@ -34,8 +35,9 @@
   var note = '', prio = null;
   var bySlug = {}; cards.forEach(function(x){ bySlug[slugOf(x)] = x; });
   if(c && bySlug[c]){
-    var sn = snOf(bySlug[c]);
-    var same = bySurname(sn).map(slugOf);
+    var csns = snList(bySlug[c]);
+    var same = cards.filter(function(x){ return snList(x).some(function(y){ return csns.indexOf(y) >= 0; }); }).map(slugOf);
+    var sn = csns.length > 1 ? csns.join('·') : csns[0];
     prio = [c].concat(same.filter(function(x){ return x !== c; }));
     note = '<b>' + esc(nameOf(bySlug[c])) + '</b> 카드를 맨 앞에 두고' + (same.length > 1 ? ', 같은 ' + esc(sn) + '씨 가문을 바로 아래에 보여드려요.' : ' 보여드려요.');
   } else if(s && norm(s)){
@@ -43,7 +45,7 @@
     var hit = bySurname(q);
     if(hit.length){
       prio = hit.map(slugOf);
-      note = '<b>' + esc(snOf(hit[0])) + '씨</b> 가문을 먼저 보여드려요.';
+      note = '<b>' + esc(q) + '씨</b> 가문을 먼저 보여드려요.';
     } else {
       note = '아직 ‘' + esc(s) + '’씨 가문 카드는 준비 중이에요. 전체 카드를 보여드릴게요.';
     }
@@ -61,9 +63,9 @@
     var shown = 0;
     cards.forEach(function(card){
       var ok = true;
-      if(activeSurname && snOf(card) !== activeSurname) ok = false;
+      if(activeSurname && snList(card).indexOf(activeSurname) < 0) ok = false;
       if(ok && q){
-        if(snOnly) ok = (norm(snOf(card)) === q);
+        if(snOnly) ok = snList(card).some(function(x){ return norm(x) === q; });
         else ok = (card.getAttribute('data-search') || '').indexOf(q) >= 0;
       }
       card.style.display = ok ? '' : 'none';
