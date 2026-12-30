@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F3D3E">
+<meta name="description" content="국내 여행 숙소·티켓·렌터카·항공 할인을 한 화면에서 고르는 셀렉트 페이지. 제주, 포천·경기, 부산, 강원·기타 지역별로 모았습니다.">
+<title>국내 여행 셀렉트 | ALLODIUM GUIDES</title>
+<style>
+:root {
+  --teal: #0F3D3E;
+  --teal-deep: #0A2B2C;
+  --teal-soft: #1A5456;
+  --gold: #D4A853;
+  --gold-soft: #F4E8CE;
+  --bg: #F8F7F4;
+  --ink: #1B2423;
+  --muted: #5F6B69;
+  --card: #FFFFFF;
+  --line: #E8E4DA;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: #ECEAE4;
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  word-break: keep-all;
+}
+.wrap {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;
+  background: var(--bg);
+  box-shadow: 0 0 60px rgba(15, 61, 62, .10);
+  position: relative;
+}
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(155deg, #124446 0%, var(--teal) 45%, var(--teal-deep) 100%);
+  color: #fff;
+  padding: 34px 22px 26px;
+  border-bottom: 3px solid var(--gold);
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  right: -70px;
+  top: -80px;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 168, 83, .35);
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  right: -20px;
+  top: -30px;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(212, 168, 83, .22) 0%, rgba(212, 168, 83, 0) 70%);
+}
+.eyebrow {
+  position: relative;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .2em;
+  color: var(--gold);
+}
+.hero h1 {
+  position: relative;
+  margin: 12px 0 8px;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  line-height: 1.2;
+}
+.sub {
+  position: relative;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, .80);
+}
+.updated {
+  position: relative;
+  display: inline-block;
+  margin-top: 14px;
+  padding: 3px 11px;
+  border: 1px solid rgba(212, 168, 83, .5);
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--gold);
+}
+.notice {
+  margin: 16px 16px 0;
+  padding: 12px 14px;
+  background: #FFF9EC;
+  border: 1px solid #EBD9B0;
+  border-radius: 14px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #6B5620;
+}
+.notice b { color: #5A4410; }
+.notice.bottom { margin-top: 4px; }
+.tabs {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  margin-top: 12px;
+  padding: 10px 0 8px;
+  background: rgba(248, 247, 244, .95);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.tabs-inner {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 0 16px 2px;
+  scrollbar-width: none;
+}
+.tabs-inner::-webkit-scrollbar { display: none; }
+.tab {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  padding: 9px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--teal);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.tab .n {
+  margin-left: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.tab[aria-selected="true"] {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #fff;
+}
+.tab[aria-selected="true"] .n { color: var(--gold); }
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 16px 8px;
+}
+.card {
+  padding: 16px 16px 14px;
+  background: var(--card);
+  border-radius: 18px;
+  box-shadow: 0 2px 10px rgba(15, 61, 62, .06), 0 0 0 1px rgba(15, 61, 62, .04);
+}
+.card.hide { display: none; }
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 9px;
+}
+.badge {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--gold-soft);
+  color: var(--teal);
+  font-size: 11px;
+  font-weight: 800;
+}
+.kind {
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+}
+.card h2 {
+  margin: 0 0 6px;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: -.01em;
+}
+.point {
+  margin: 0 0 12px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  border-radius: 14px;
+  background: var(--teal);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -.01em;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(15, 61, 62, .22);
+  -webkit-tap-highlight-color: transparent;
+}
+.cta:active { background: var(--teal-soft); }
+.blog {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin-top: 8px;
+  border: 1px solid var(--gold);
+  border-radius: 12px;
+  background: #FFFDF7;
+  color: #8A6417;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.blog:active { background: #FDF5E3; }
+.footer {
+  padding: 18px 16px 34px;
+  text-align: center;
+}
+.guides {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 10px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.guides strong { color: var(--teal); font-weight: 800; }
+.guides a {
+  color: var(--teal);
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(15, 61, 62, .25);
+}
+.copy {
+  margin-top: 12px;
+  font-size: 11px;
+  color: #97A29F;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">ALLODIUM GUIDES · 국내 여행</div>
+    <h1>국내 여행 셀렉트</h1>
+    <p class="sub">숙소·티켓·렌터카·항공까지, 예약 전에 한 번에 골라보세요.</p>
+    <span class="updated">2026.12 업데이트 · 총 42곳</span>
+  </header>
+
+  <p class="notice"><b>공지</b> · 이 페이지의 일부 링크는 제휴 활동의 일환으로, 예약·구매 시 일정액의 수수료를 제공받을 수 있습니다.</p>
+
+  <nav class="tabs" aria-label="지역 필터">
+    <div class="tabs-inner" role="tablist">
+      <button class="tab" type="button" role="tab" data-cat="all" aria-selected="true">전체<span class="n">42</span></button>
+      <button class="tab" type="button" role="tab" data-cat="jeju" aria-selected="false">제주<span class="n">14</span></button>
+      <button class="tab" type="button" role="tab" data-cat="gg" aria-selected="false">포천·경기<span class="n">2</span></button>
+      <button class="tab" type="button" role="tab" data-cat="busan" aria-selected="false">부산<span class="n">8</span></button>
+      <button class="tab" type="button" role="tab" data-cat="gw" aria-selected="false">강원·기타<span class="n">14</span></button>
+      <button class="tab" type="button" role="tab" data-cat="deal" aria-selected="false">항공·할인<span class="n">4</span></button>
+    </div>
+  </nav>
+
+  <section class="list" id="list" aria-live="polite">
+      <article class="card" data-cat="jeju">
+        <div class="meta"><span class="badge">제주</span><span class="kind">렌터카</span></div>
+        <h2>제주 렌터카, 공항에서 바로 픽업</h2>
+        <p class="point">제주패스 제휴 렌터카 예약 · 공항 인수·반납</p>
+        <a class="cta" href="https://go.catchfrog.club/oyqLOie" target="_blank" rel="nofollow sponsored noopener">제휴 예약 →</a><a class="blog" href="https://blog.naver.com/allodium/224527482698" target="_blank" rel="noopener">블로그 후기 보기 →</a>
+      </article>
+      <article class="card" data-cat="jeju">
+        <div class="meta"><span class="badge">제주</span><span class="kind">숙소</span></div>
+        <h2>한화리조트 제주</h2>
+        <p class="point">서귀포 중문 · 가족 여행 리조트</p>
+        <a class="cta" href="https://go.catchfrog.club/kqlp3Ig" target="_blank" rel="nofollow sponsored noopener">제휴 예약 →</a><a class="blog" href="https://blog.naver.com/allodium/224527482698" target="_blank" rel="noopener">블로그 후기 보기 →</a>
+      </article>
+      <article class="card" data-cat="jeju">
+        <div class="meta"><span class="badge">제주</span><span class="kind">숙소</span></div>
+        <h2>휘닉스 제주</h2>
+        <p class="point">성산 섭지코지 해안 리조트</p>
+        <a class="cta" href="https://go.catchfrog.club/5hjuawX" target="_blank" rel="nofollow sponsored noopener">제휴 예약 →</a><a class="blog" href="https://blog.naver.com/allodium/224527482698" target="_blank" rel="noopener">블로그 후기 보기 →</a>
+      </article>
+      <article class="card" data-cat="jeju">
+        <div class="meta"><span class="badge">제주</span><span class="kind">숙소</span></div>
+        <h2>롯데호텔 제주</h2>
+        <p class="point">중문 관광단지 · 리조트형 호텔</p>
+        <a class="cta" href="https://go.catchfrog.club/xxFbvqN" target="_blank" rel="nofollow sponsored noopener">제휴 예약 →</a><a class="blog" href="https://blog.naver.com/allodium/224527422131" target="_blank" rel="noopener">블로그 후기 보기 →</a>
+      </article>
+      <article class="card" data-cat="jeju">
+        <div class="meta"><span class="badge">제주</span><span class="kind">숙소</span></div>
+        <h2>제주신화월드 랜딩관</h2>
+        <p class="point">테마파크·워터파크와 바로 연결된 숙소</p>
+        <a class="cta" href="https://nolmate.com/n/Lq02JO" target="_blank" rel="nofollow sponsored noopener">제휴 예약 →</a><a class="blog" href="https://blog.naver.com/allodium/224530129759" target="_blank" rel="noopener">블로그 후기 보기 →</a>
+      </article>
+      <article class="card" data-cat="jeju">
+        <div class="meta"><span class="badge">제주</span><span class="kind">숙소</span></div>
+        <h2>메리어트 제주 신화월드</h2>
+        <p class="point">신화월드 리조트 단지 안 호텔</p>
+        <a class="cta" href="https://go.catchfrog.club/61CyGHd" target="_blank" rel="nofollow sponsored noopener">제휴 예약 →</a><a class="blog" href="https://blog.naver.com/allodium/224530129759" target="_blank" rel="noopener">블로그 후기 보기 →</a>
+      </article>
+      <article class="card" data-cat="jeju">
+        <div class="meta"><span class="badge">제주</span><span class="kind">숙소</span></div>
+        <h2>제주 숙소 전체 보기</h2>
+        <p class="point">제주 호텔·리조트 한 번에 비교</p>
+        <a class="cta" href="https://go.catchfrog.club/nNO4hE6" target="_blank" rel="nofollow sponsored noopener">제휴 예약 →</a><a class="blog" href="https://blog.naver.com/allodium/224527422131" target="_blank" rel="noopener">블로그 후기 보기 →</a>
+      </article>
+      <article class="card" data-cat="jeju">
+        <div class="meta"><span class="badge">제주</span><span class="kind">숙소</span></div>
+        <h2>소노벨 제주</h2>
+        <p class="point">제주 서부 · 소노 리조트</p>
+        <a class="cta" href="https://go.catchfrog.club/bXJNO25" target="_blank" rel="nofollow sponsored noopener">제휴 예약 →</a><a class="blog" href="https://blog.naver.com/allodium/224527422131" target="_blank" rel="noopener">블로그 후기 보기 →</a>
+      </article>
+      <article class="card" data-cat="jeju">
+        <div class="meta"><span class="badge">제주</span><span class="kind">숙소</span></div>
+        <h2>소노캄 제주</h2>
+        <p class="point">제주 서귀포 · 온 가족 리조트</p>
+        <a class="cta" href="https://go.catchfrog.club/1GKS4T8" target="_blank" rel="nofollow sponsored noopener">제휴 예약 →</a><a class="blog" href="https://blog.naver.com/allodium/224527422131" target="_blank" rel="noopener">블로그 후기 보기 →</a>
+      </article>
+      <article class="card" data-cat="jeju">
+        <div class="meta"><span class="badge">제주</span><span class="kind">액티비티</span></div>
+        <h2>9.81파크 E-티켓</h2>
+        <p class="point">아이와 함께하는 야외 액티비티 파크</p>
+        <a class="cta" href="https://go.catchfrog.club/X8rBy6v" target="_blank" rel="nofollow sponsored noopener">제휴 예약 →</a><a class="blog" href="https://blog.naver.com/allodium/224527436115" target="_blank" rel="noopener">블로그 후기 보기 →</a>
+      </article>
+      <article class="card" data-cat="jeju">
+        <div class="meta"><span class="badge">제주</span><span class="kind">액티비티</span></div>
+        <h2>제주항공우주박물관 입장권</h2>
+        <p class="point">중문 · 비 오는 날 가기 좋은 실내 박물관</p>
+        <a class="cta" href="https://go.catchfrog.club/q2hXqa4" target="_blank" rel="nofollow sponsored noopener">제휴 예약 →</a><a class="blog" href="https://blog.naver.com/allodium/224527436115" target="_blank" rel="noopener">블로그 후기 보기 →</a>
+      </article>
+      <article class="card" data-cat="jeju">
+        <div class="meta"><span class="badge">제주</span><span class="kind">액티비티</span></div>
+        <h2>성산 우뭇개 해안 보트</h2>
+        <p class="point">성산일출봉 해안 · 우도 크루즈 티켓</p>
+        <a class="cta" href="https://go.catchfrog.club/LSUFLBw" target="_blank" rel="nofollow sponsored noopener">제휴 예약 →</a><a class="blog" href="https://blog.naver.com/allodium/224527482698" target="_blank" rel="noopener">블로그 후기 보기 →</a>
+      </article>
+      <article class="card" data-cat="jeju">
+        <div class="meta"><span class="badge">제주</span><span class="kind">액티비티</span></div>
+        <h2>제주라프 짚라인</h2>
+        <p class="point">중산간 숲 위를 가로지르는 짚라인</p>
+        <a class="cta" href="https://go.catchfrog.club/CfdqnTB" target="_blank" rel="nofollow sponsored noopener">제휴 예약 →</a><a class="blog" href="https://blog.naver.com/allodium/224527482698" target="_blank" rel="noopener">블로그 후기 보기 →</a>
+      </article>
+      <article class="card" data-cat="jeju">
+        <div class="meta"><span class="badge">제주</span><span class="kind">액티비티</span></div>
+        <h2>애월 초보 서핑 레슨</h2>
+        <p class="point">제주 애월 바다 · 입문 강습</p>
+        <a class="cta" href="https://go.catchfrog.club/TBae60a" target="_blank" rel="nofollow sponsored noopener">제휴 예약 →</a><a class="blog" href="https://blog.naver.com/allodium/224527422131" target="_blank" rel="noopener">블로그 후기 보기 →</a>
+      </article>
+      <article class="card" data-cat="gg">
+        <div class="meta"><span class="badge">포천</span><span class="kind">숙소</span></div>
+        <h2>아도니스 호텔 포천</h2>
+        <p class="point">정원·갤러리가 있는 리조트형 호텔</p>
+        <a class="cta" href="https://3ha.in/r/1194463" target="_blank" rel="nofollow sponsored noopener">제휴 예약 →</a><a class="blog" href="https://blog.naver.com/allodium/224534268552" target="_blank" rel="noopener">블로그 후기 보기 →</a>
+      </article>
+      <article class="card" data-cat="gg">
+        <div class="meta"><span class="badge">포천</span><span class="kind">티켓</span></div>
+        <h2>포천 허브아일랜드 입장권</h2>
+        <p class="point">허브 정원 · 야간 조명 산책</p>
+        <a class="cta" href="https://3ha.in/r/1194474" target="_blank" rel="nofollow sponsored noopener">제휴 예약 →</a><a class="blog" href="https://blog.naver.com/allodium/224534268552" target="_blank" rel="noopener">블로그 후기 보기 →</a>
+      </article>
+      <article class="card" data-cat="busan">
+        <div class="meta"><span class="badge">부산</span><span class="kind">숙소</span></div>
+        <h2>엘시티(LCT) 레지던스 해운대</h2>
+        <p class="point">해운대 해변 바로 앞 · 레지던스형 객실</p>
+        <a class="cta" href="https://3ha.in/r/1198780" target="_blank" rel="nofollow sponsored noopener">제휴 예약 →</a><a class="blog" href="https://blog.naver.com/allodium/224525946416" target="_blank" rel="noopener">블로그 후기 보기 →</a>
+      </article>
+      <article class="card" data-cat="busan">
+        <div class="meta"><span class="badge">부산</span><span class="kind">숙소</span></div>
+        <h2>아난티 앳 부산 코브</h2>
+        <p class="point">기장 오션뷰 · 인피니티 풀</p>
+        <a class="cta" href="https://3ha.in/r/1142181" target="_blank" rel="nofollow sponsored noopener">제휴 예약 →</a><a class="blog" href="https://blog.naver.com/allodium/224525942163" target="_blank" rel="noopener">블로그 후기 보기 →</a>
+      </article>
+      <article class="card" data-cat="busan">
+        <div class="meta"><span class="badge">부산</span><span class="kind">숙소</span></div>
+        <h2>마티에 오시리아 (한화리조트 부산)</h2>
+        <p class="point">오시리아 · 롯데월드·루지와 가까움</p>
+        <a class="cta" href="https://3ha.in/r/1142198" target="_blank" rel="nofollow sponsored noopener">제휴 예약 →</a><a class="blog" href="https://blog.naver.com/allodium/224529887380" target="_blank" rel="noopener">블로그 후기 보기 →</a>
+      </article>
+      <article class="card" data-cat="busan">
+        <div class="meta"><span class="badge">부산</span><span class="kind">숙소</span></div>
+        <h2>와이컬렉션 by UH 플랫 오시리아</h2>
+        <p class="point">오시리아 오션뷰 레지던스</p>
+        <a class="cta" href="https://nolmate.com/n/2fw2PA" target="_blank" rel="nofollow sponsored noopener">제휴 예약 →</a><a class="blog" href="https://blog.naver.com/allodium/224529887380" target="_blank" rel="noopener">블로그 후기 보기 →</a>
+      </article>
+      <article class="card" data-cat="busan">
+        <div class="meta"><span class="badge">부산</span><span class="kind">숙소</span></div>
+        <h2>송정호텔 부산</h2>
+        <p class="point">송정해수욕장·송정역 도보</p>
+        <a class="cta" href="https://3ha.in/r/1142195" target="_blank" rel="nofollow sponsored noopener">제휴 예약 →</a><a class="blog" href="https://blog.naver.com/allodium/224525936942" target="_blank" rel="noopener">블로그 후기 보기 →</a>
+      </article>
+      <article class="card" data-cat="busan">
+        <div class="meta"><span class="badge">부산</span><span class="kind">액티비티</span></div>
+        <h2>스카이라인 루지 부산</h2>
+        <p class="point">기장 오션뷰 루지</p>
+        <a class="cta" href="https://3ha.in/r/1142192" target="_blank" rel="nofollow sponsored noopener">제휴 예약 →</a><a class="blog" href="https://blog.naver.com/allodium/224525942163" target="_blank" rel="noopener">블로그 후기 보기 →</a>
+      </article>
+      <article class="card" data-cat="busan">
+        <div class="meta"><span class="badge">부산</span><span class="kind">티켓</span></div>
+        <h2>롯데월드 어드벤처 부산</h2>
+        <p class="point">오시리아 실내외 테마파크</p>
+        <a class="cta" href="https://3ha.in/r/1142193" target="_blank" rel="nofollow sponsored noopener">제휴 예약 →</a><a class="blog" href="https://blog.naver.com/allodium/224525942163" target="_blank" rel="noopener">블로그 후기 보기 →</a>
+      </article>
+      <article class="card" data-cat="busan">
+        <div class="meta"><span class="badge">부산</span><span class="kind">티켓</span></div>
+        <h2>부산 송도해상케이블카</h2>
+        <p class="point">송도 바다 위를 건너는 케이블카</p>
+        <a class="cta" href="https://3ha.in/r/1142194" target="_blank" rel="nofollow sponsored noopener">제휴 예약 →</a><a class="blog" href="https://blog.naver.com/allodium/224525950838" target="_blank" rel="noopener">블로그 후기 보기 →</a>
+      </article>
+      <article class="card" data-cat="gw">
+        <div class="meta"><span class="badge">원주</span><span class="kind">숙소</span></div>
+        <h2>오크밸리 리조트 밸리빌리지</h2>
+        <p class="point">원주 · 골프장 옆 콘도형 리조트</p>
+        <a class="cta" href="https://3ha.in/r/1187651" target="_blank" rel="nofollow sponsored noopener">제휴 예약 →</a><a class="blog" href="https://blog.naver.com/allodium/224532863770" target="_blank" rel="noopener">블로그 후기 보기 →</a>
+      </article>
+      <article class="card" data-cat="gw">
+        <div class="meta"><span class="badge">홍천</span><span class="kind">숙소</span></div>
+        <h2>소노펠리체 비발디파크</h2>
+        <p class="point">홍천 비발디파크 · 테라스형 객실</p>
+        <a class="cta" href="https://3ha.in/r/1194638" target="_blank" rel="nofollow sponsored noopener">제휴 예약 →</a>
+      </article>
+      <article class="card" data-cat="gw">
+        <div class="meta"><span class="badge">홍천</span><span class="kind">숙소</span></div>
+        <h2>소노벨 비발디파크 B.C</h2>
+        <p class="point">홍천 비발디파크 · 워터파크·스키장</p>
+        <a class="cta" href="https://3ha.in/r/1194628" target="_blank" rel="nofollow sponsored noopener">제휴 예약 →</a>
+      </article>
+      <article class="card" data-cat="gw">
+        <div class="meta"><span class="badge">속초</span><span class="kind">숙소</span></div>
+        <h2>롯데리조트 속초</h2>
+        <p class="point">대포항 옆 오션뷰 리조트</p>
+        <a class="cta" href="https://3ha.in/r/1169238" target="_blank" rel="nofollow sponsored noopener">제휴 예약 →</a><a class="blog" href="https://blog.naver.com/allodium/224529741439" target="_blank" rel="noopener">블로그 후기 보기 →</a>
+      </article>
+      <article class="card" data-cat="gw">
+        <div class="meta"><span class="badge">속초</span><span class="kind">숙소</span></div>
+        <h2>라마다 바이 윈덤 강원 속초</h2>
+        <p class="point">속초 해변 · 외옹치 해변과 가까움</p>
+        <a class="cta" href="https://3ha.in/r/1169240" target="_blank" rel="nofollow sponsored noopener">제휴 예약 →</a><a class="blog" href="https://blog.naver.com/allodium/224529741439" target="_blank" rel="noopener">블로그 후기 보기 →</a>
+      </article>
+      <article class="card" data-cat="gw">
+        <div class="meta"><span class="badge">대전</span><span class="kind">숙소</span></div>
+        <h2>롯데시티호텔 대전</h2>
+        <p class="point">엑스포다리·아쿠아리움 도보권</p>
+        <a class="cta" href="https://3ha.in/r/1147985" target="_blank" rel="nofollow sponsored noopener">제휴 예약 →</a><a class="blog" href="https://blog.naver.com/allodium/224526939413" target="_blank" rel="noopener">블로그 후기 보기 →</a>
+      </article>
+      <article class="card" data-cat="gw">
+        <div class="meta"><span class="badge">대전</span><span class="kind">숙소</span></div>
+        <h2>호텔 스카이파크 대전 1호점</h2>
+        <p class="point">대전 도심 · 실속 비즈니스 호텔</p>
+        <a class="cta" href="https://3ha.in/r/1147988" target="_blank" rel="nofollow sponsored noopener">제휴 예약 →</a><a class="blog" href="https://blog.naver.com/allodium/224526939413" target="_blank" rel="noopener">블로그 후기 보기 →</a>
+      </article>
+      <article class="card" data-cat="gw">
+        <div class="meta"><span class="badge">대전</span><span class="kind">숙소</span></div>
+        <h2>토요코인호텔 대전정부청사앞</h2>
+        <p class="point">대전 정부청사 인근 · 실속 숙소</p>
+        <a class="cta" href="https://3ha.in/r/1147990" target="_blank" rel="nofollow sponsored noopener">제휴 예약 →</a><a class="blog" href="https://blog.naver.com/allodium/224526951871" target="_blank" rel="noopener">블로그 후기 보기 →</a>
+      </article>
+      <article class="card" data-cat="gw">
+        <div class="meta"><span class="badge">대전</span><span class="kind">티켓</span></div>
+        <h2>대전 엑스포 아쿠아리움 입장권</h2>
+        <p class="point">엑스포과학공원 · 아이와 가기 좋은 실내</p>
+        <a class="cta" href="https://3ha.in/r/1148013" target="_blank" rel="nofollow sponsored noopener">제휴 예약 →</a><a class="blog" href="https://blog.naver.com/allodium/224526939413" target="_blank" rel="noopener">블로그 후기 보기 →</a>
+      </article>
+      <article class="card" data-cat="gw">
+        <div class="meta"><span class="badge">여수</span><span class="kind">숙소</span></div>
+        <h2>한화리조트 여수 벨메르</h2>
+        <p class="point">여수 바다 전망 리조트</p>
+        <a class="cta" href="https://3ha.in/r/1142439" target="_blank" rel="nofollow sponsored noopener">제휴 예약 →</a><a class="blog" href="https://blog.naver.com/allodium/224525992058" target="_blank" rel="noopener">블로그 후기 보기 →</a>
+      </article>
+      <article class="card" data-cat="gw">
+        <div class="meta"><span class="badge">경주</span><span class="kind">숙소</span></div>
+        <h2>경주 코모도호텔</h2>
+        <p class="point">보문호 옆 클래식 호텔</p>
+        <a class="cta" href="https://3ha.in/r/1142177" target="_blank" rel="nofollow sponsored noopener">제휴 예약 →</a><a class="blog" href="https://blog.naver.com/allodium/224525910091" target="_blank" rel="noopener">블로그 후기 보기 →</a>
+      </article>
+      <article class="card" data-cat="gw">
+        <div class="meta"><span class="badge">경주</span><span class="kind">티켓</span></div>
+        <h2>경주월드 자유이용권</h2>
+        <p class="point">경주월드·드라켄 놀이기구 자유이용</p>
+        <a class="cta" href="https://3ha.in/r/1142189" target="_blank" rel="nofollow sponsored noopener">제휴 예약 →</a><a class="blog" href="https://blog.naver.com/allodium/224525910091" target="_blank" rel="noopener">블로그 후기 보기 →</a>
+      </article>
+      <article class="card" data-cat="gw">
+        <div class="meta"><span class="badge">인천</span><span class="kind">숙소</span></div>
+        <h2>하버파크 호텔 인천</h2>
+        <p class="point">인천항 하버뷰 · 차이나타운 도보</p>
+        <a class="cta" href="https://nolmate.com/n/UWjRAY" target="_blank" rel="nofollow sponsored noopener">제휴 예약 →</a><a class="blog" href="https://blog.naver.com/allodium/224530111707" target="_blank" rel="noopener">블로그 후기 보기 →</a>
+      </article>
+      <article class="card" data-cat="gw">
+        <div class="meta"><span class="badge">서울</span><span class="kind">숙소</span></div>
+        <h2>롯데시티호텔 마포</h2>
+        <p class="point">공덕역 직결 · 실내 수영장</p>
+        <a class="cta" href="https://nolmate.com/n/LqCiXR" target="_blank" rel="nofollow sponsored noopener">제휴 예약 →</a><a class="blog" href="https://blog.naver.com/allodium/224530120046" target="_blank" rel="noopener">블로그 후기 보기 →</a>
+      </article>
+      <article class="card" data-cat="deal">
+        <div class="meta"><span class="badge">전국</span><span class="kind">항공</span></div>
+        <h2>2027 황금연휴 서울–도쿄 항공권</h2>
+        <p class="point">트립닷컴 2027 황금연휴 항공 프로모션</p>
+        <a class="cta" href="https://3ha.in/r/1164578" target="_blank" rel="nofollow sponsored noopener">제휴 예약 →</a><a class="blog" href="https://blog.naver.com/allodium/224529438499" target="_blank" rel="noopener">블로그 후기 보기 →</a>
+      </article>
+      <article class="card" data-cat="deal">
+        <div class="meta"><span class="badge">할인</span><span class="kind">쿠폰</span></div>
+        <h2>트립닷컴 항공 3% 할인코드 3HAFLT3</h2>
+        <p class="point">최대 12,000원 · 2027-02-28까지 · 설 연휴 항공권</p>
+        <a class="cta" href="https://blog.naver.com/allodium/224529438499" target="_blank" rel="noopener">쿠폰 코드 보기 →</a>
+      </article>
+      <article class="card" data-cat="deal">
+        <div class="meta"><span class="badge">전국</span><span class="kind">유심</span></div>
+        <h2>여행 유심·eSIM 프로모션 (유심사)</h2>
+        <p class="point">출국 전 미리 준비하는 해외 데이터</p>
+        <a class="cta" href="https://3ha.in/r/1098269" target="_blank" rel="nofollow sponsored noopener">제휴 혜택 보기 →</a>
+      </article>
+      <article class="card" data-cat="deal">
+        <div class="meta"><span class="badge">전국</span><span class="kind">혜택</span></div>
+        <h2>세시간전 여행 혜택 모아보기</h2>
+        <p class="point">숙소·항공·투어 제휴 혜택 한곳에</p>
+        <a class="cta" href="https://3ha.in/r/1098072" target="_blank" rel="nofollow sponsored noopener">제휴 혜택 보기 →</a>
+      </article>
+  </section>
+
+  <p class="notice bottom"><b>안내</b> · 이 페이지의 일부 링크는 제휴 활동의 일환으로, 예약·구매 시 일정액의 수수료를 제공받을 수 있습니다. 가격과 혜택은 예약 시점에 따라 달라질 수 있으니 결제 전에 꼭 확인하세요.</p>
+
+  <footer class="footer">
+    <div class="guides">
+      <strong>English Travel Guides</strong>
+      <span><a href="https://linktr.ee/allodium_guides" target="_blank" rel="noopener">linktr.ee/allodium_guides</a> · <a href="https://allodium.gumroad.com" target="_blank" rel="noopener">allodium.gumroad.com</a></span>
+    </div>
+    <div class="copy">© allodium guides</div>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  function pick(cat) {
+    tabs.forEach(function (t) { t.setAttribute('aria-selected', t.getAttribute('data-cat') === cat ? 'true' : 'false'); });
+    cards.forEach(function (c) { c.classList.toggle('hide', cat !== 'all' && c.getAttribute('data-cat') !== cat); });
+  }
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () {
+      pick(t.getAttribute('data-cat'));
+      var tab = t.closest('.tabs');
+      if (tab) { var y = tab.getBoundingClientRect().top + window.pageYOffset; if (window.pageYOffset > y) window.scrollTo(0, y); }
+    });
+  });
+})();
+</script>
+</body>
+</html>
