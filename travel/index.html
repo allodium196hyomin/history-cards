@@ -285,10 +285,21 @@ body {
   color: var(--teal);
   box-shadow: 0 0 0 2px var(--gold);
 }
-@media (max-width: 350px) {
-  .codebox { padding-left: 12px; }
-  .codebox-code { font-size: 17px; }
+.codetag {
+  margin: 0 0 5px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: -.01em;
+  color: var(--teal);
+}
+@media (max-width: 400px) {
+  .codebox { padding-left: 12px; gap: 8px; }
+  .codebox-code { font-size: 17px; letter-spacing: .06em; }
   .codebox-btn { padding: 0 12px; font-size: 13.5px; }
+}
+@media (max-width: 340px) {
+  .codebox-code { font-size: 15px; letter-spacing: .04em; }
+  .codebox-btn { padding: 0 10px; font-size: 12.5px; }
 }
 .footer {
   padding: 18px 16px 34px;
@@ -323,19 +334,19 @@ body {
     <div class="eyebrow">ALLODIUM GUIDES · 국내 여행</div>
     <h1>국내 여행 셀렉트</h1>
     <p class="sub">숙소·티켓·렌터카·항공까지, 예약 전에 한 번에 골라보세요.</p>
-    <span class="updated">2026.12 업데이트 · 총 42곳</span>
+    <span class="updated">2027.01 업데이트 · 총 46곳</span>
   </header>
 
   <p class="notice"><b>공지</b> · 이 페이지의 일부 링크는 제휴 활동의 일환으로, 예약·구매 시 일정액의 수수료를 제공받을 수 있습니다.<br><span class="notice-tip">※ 카톡·네이버 앱 내에서 링크가 메인으로 튕기면 우측 상단 ⋯ → Chrome/Safari로 열어 주세요.</span></p>
 
   <nav class="tabs" aria-label="지역 필터">
     <div class="tabs-inner" role="tablist">
-      <button class="tab" type="button" role="tab" data-cat="all" aria-selected="true">전체<span class="n">42</span></button>
+      <button class="tab" type="button" role="tab" data-cat="all" aria-selected="true">전체<span class="n">46</span></button>
       <button class="tab" type="button" role="tab" data-cat="jeju" aria-selected="false">제주<span class="n">14</span></button>
       <button class="tab" type="button" role="tab" data-cat="gg" aria-selected="false">포천·경기<span class="n">2</span></button>
-      <button class="tab" type="button" role="tab" data-cat="busan" aria-selected="false">부산<span class="n">8</span></button>
-      <button class="tab" type="button" role="tab" data-cat="gw" aria-selected="false">강원·기타<span class="n">14</span></button>
-      <button class="tab" type="button" role="tab" data-cat="deal" aria-selected="false">항공·할인<span class="n">4</span></button>
+      <button class="tab" type="button" role="tab" data-cat="busan" aria-selected="false">부산<span class="n">9</span></button>
+      <button class="tab" type="button" role="tab" data-cat="gw" aria-selected="false">강원·기타<span class="n">16</span></button>
+      <button class="tab" type="button" role="tab" data-cat="deal" aria-selected="false">항공·할인<span class="n">5</span></button>
     </div>
   </nav>
 
@@ -438,6 +449,12 @@ body {
       </article>
       <article class="card" data-cat="busan">
         <div class="meta"><span class="badge">부산</span><span class="kind">숙소</span></div>
+        <h2>그랜드 조선 부산</h2>
+        <p class="point">해운대 5성급 · 온수풀·키즈 객실 · 네이버 여행핫딜 1/4 마감</p>
+        <a class="cta" href="https://naver.me/Gy3JnJQ8" target="_blank" rel="nofollow sponsored noopener">제휴 예약 →</a><a class="blog" href="https://blog.naver.com/allodium/224536987836" target="_blank" rel="noopener">블로그 후기 보기 →</a>
+      </article>
+      <article class="card" data-cat="busan">
+        <div class="meta"><span class="badge">부산</span><span class="kind">숙소</span></div>
         <h2>엘시티(LCT) 레지던스 해운대</h2>
         <p class="point">해운대 해변 바로 앞 · 레지던스형 객실</p>
         <a class="cta" href="https://3ha.in/r/1198780" target="_blank" rel="nofollow sponsored noopener">제휴 예약 →</a><a class="blog" href="https://blog.naver.com/allodium/224525946416" target="_blank" rel="noopener">블로그 후기 보기 →</a>
@@ -501,6 +518,18 @@ body {
         <h2>소노벨 비발디파크 B.C</h2>
         <p class="point">홍천 비발디파크 · 워터파크·스키장</p>
         <a class="cta" href="https://3ha.in/r/1194628" target="_blank" rel="nofollow sponsored noopener">제휴 예약 →</a><a class="blog" href="https://blog.naver.com/allodium/224537309600" target="_blank" rel="noopener">블로그 후기 보기 →</a>
+      </article>
+      <article class="card" data-cat="gw">
+        <div class="meta"><span class="badge">양양</span><span class="kind">숙소</span></div>
+        <h2>인스케이프 양양 바이 파르나스</h2>
+        <p class="point">낙산해변 신상 오션뷰 · 39층 · 네이버 여행핫딜 1/4 마감</p>
+        <a class="cta" href="https://naver.me/GqfalaDN" target="_blank" rel="nofollow sponsored noopener">제휴 예약 →</a><a class="blog" href="https://blog.naver.com/allodium/224536987836" target="_blank" rel="noopener">블로그 후기 보기 →</a>
+      </article>
+      <article class="card" data-cat="gw">
+        <div class="meta"><span class="badge">고성</span><span class="kind">숙소</span></div>
+        <h2>오션투유리조트 속초설악비치 호텔앤콘도</h2>
+        <p class="point">삼포해변 앞 콘도형 76㎡ · 반려견 가능 · 네이버 여행핫딜 1/4 마감</p>
+        <a class="cta" href="https://naver.me/GfrlSlh7" target="_blank" rel="nofollow sponsored noopener">제휴 예약 →</a><a class="blog" href="https://blog.naver.com/allodium/224536987836" target="_blank" rel="noopener">블로그 후기 보기 →</a>
       </article>
       <article class="card" data-cat="gw">
         <div class="meta"><span class="badge">속초</span><span class="kind">숙소</span></div>
@@ -569,6 +598,16 @@ body {
         <a class="cta" href="https://nolmate.com/n/LqCiXR" target="_blank" rel="nofollow sponsored noopener">제휴 예약 →</a><a class="blog" href="https://blog.naver.com/allodium/224530120046" target="_blank" rel="noopener">블로그 후기 보기 →</a>
       </article>
       <article class="card" data-cat="deal">
+        <div class="meta"><span class="badge">할인</span><span class="kind">쿠폰</span></div>
+        <h2>아고다 1월 호텔 쿠폰 NEWMOMENT12 · MOMENT08ALL</h2>
+        <p class="point">신규 12%·기존 8% · 최대 $50 · 2027.01.01~01.31 (투숙 6/30까지) · 세시간전 링크 접속 필수</p>
+        <div class="codetag">아고다 신규 회원 · 호텔 12% 할인 · 최대 $50</div>
+        <div class="codebox"><span class="codebox-code">NEWMOMENT12</span><button class="codebox-btn" type="button" data-code="NEWMOMENT12" aria-live="polite">코드 복사</button></div>
+        <div class="codetag">아고다 기존 회원 · 전체 호텔 8% 할인 · 최대 $50</div>
+        <div class="codebox"><span class="codebox-code">MOMENT08ALL</span><button class="codebox-btn" type="button" data-code="MOMENT08ALL" aria-live="polite">코드 복사</button></div>
+        <a class="cta" href="https://3ha.in/r/1194463" target="_blank" rel="nofollow sponsored noopener">제휴링크로 아고다 예약 →</a><a class="blog" href="https://blog.naver.com/allodium/224538152415" target="_blank" rel="noopener">블로그 사용법 보기 →</a>
+      </article>
+      <article class="card" data-cat="deal">
         <div class="meta"><span class="badge">전국</span><span class="kind">항공</span></div>
         <h2>2027 황금연휴 서울–도쿄 항공권</h2>
         <p class="point">트립닷컴 2027 황금연휴 항공 프로모션</p>
@@ -577,7 +616,8 @@ body {
       <article class="card" data-cat="deal">
         <div class="meta"><span class="badge">할인</span><span class="kind">쿠폰</span></div>
         <h2>트립닷컴 항공 3% 할인코드 3HAFLT3</h2>
-        <p class="point">최대 12,000원 · 2027-02-28까지 · 설 연휴 항공권</p>
+        <p class="point">최대 12,000원 · 2027-02-28까지 · 설 연휴 항공권 (세시간전 12월 쿠폰 공지 기준)</p>
+        <div class="codetag">트립닷컴 항공권 3% · 최대 12,000원</div>
         <div class="codebox"><span class="codebox-code">3HAFLT3</span><button class="codebox-btn" type="button" data-code="3HAFLT3" aria-live="polite">코드 복사</button></div>
         <a class="cta" href="https://blog.naver.com/allodium/224529438499" target="_blank" rel="noopener">쿠폰 코드 보기 →</a>
       </article>
@@ -623,44 +663,45 @@ body {
   });
 })();
 (function () {
-  var btn = document.querySelector('.codebox-btn');
-  if (!btn) return;
-  var code = btn.getAttribute('data-code');
-  var label = '코드 복사';
-  var timer = null;
-  function done() {
-    btn.classList.add('ok');
-    btn.textContent = '✓ 복사됨! ' + code;
-    if (timer) clearTimeout(timer);
-    timer = setTimeout(function () {
-      btn.classList.remove('ok');
-      btn.textContent = label;
-    }, 2000);
-  }
-  function fallback() {
-    var ta = document.createElement('textarea');
-    ta.value = code;
-    ta.setAttribute('readonly', '');
-    ta.style.position = 'fixed';
-    ta.style.top = '-9999px';
-    ta.style.opacity = '0';
-    document.body.appendChild(ta);
-    ta.focus();
-    ta.select();
-    ta.setSelectionRange(0, code.length);
-    var ok = false;
-    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
-    document.body.removeChild(ta);
-    return ok;
-  }
-  btn.addEventListener('click', function () {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(code).then(done, function () {
-        if (fallback()) done();
-      });
-    } else if (fallback()) {
-      done();
+  var btns = Array.prototype.slice.call(document.querySelectorAll('.codebox-btn'));
+  btns.forEach(function (btn) {
+    var code = btn.getAttribute('data-code');
+    var label = '코드 복사';
+    var timer = null;
+    function done() {
+      btn.classList.add('ok');
+      btn.textContent = '✓ 복사됨! ' + code;
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(function () {
+        btn.classList.remove('ok');
+        btn.textContent = label;
+      }, 2000);
     }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = code;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-9999px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, code.length);
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    btn.addEventListener('click', function () {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(done, function () {
+          if (fallback()) done();
+        });
+      } else if (fallback()) {
+        done();
+      }
+    });
   });
 })();
 </script>
